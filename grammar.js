@@ -20,8 +20,26 @@ module.exports = grammar({
 
   word: $ => $.simple_word,
 
+  conflicts: $ => [
+    [$.variant_command],
+    [$.reinplace_command, $._concat_word],
+    [$.variant_command, $._concat_word],
+    [$.if_command, $._concat_word],
+    [$.switch_command, $._concat_word],
+    [$._command_exclusion, $._concat_word],
+    [$.negated_word, $._concat_word],
+    [$.foreach_command, $._concat_word],
+    [$.switch_pair, $._concat_word],
+    [$._concat_word],
+    [$.elseif_clause, $._concat_word],
+    [$.else_clause, $._concat_word],
+    [$._word_simple, $._concat_word],
+    [$.braced_word, $.braced_word_simple],
+  ],
+
   externals: $ => [
     $._concat,
+    $.raw_braced_word,
   ],
 
   inline: $ => [
@@ -36,14 +54,16 @@ module.exports = grammar({
   ],
 
   rules: {
-    source_file: $ => repeat(seq(
+    source_file: $ => seq(
+      repeat(seq(optional($._command), $._terminator)),
       optional($._command),
-      $._terminator,
-    )),
+    ),
 
     _terminator: _ => choice('\n', ';'),
 
-    comment: _ => /#[^\n]*/,
+    // Tcl comments: '#' to EOL; backslash-newline (LF or CRLF) continues the
+    // comment; an unpaired trailing backslash at EOF is allowed.
+    comment: _ => /#([^\\\n]|\\([^\n]|\r?\n))*\\?/,
 
     _command: $ => $.command,
 
@@ -64,8 +84,27 @@ module.exports = grammar({
       $.proc_command,
       // Everything else
       $._command_exclusion,
+      $.reinplace_command,
+      $.livecheck_regex_command,
       $._command_generic,
     ),
+
+    reinplace_command: $ => prec(1, seq(
+      field('name', 'reinplace'),
+      field('arguments', repeat1(choice(
+        $.raw_braced_word,
+        $._word,
+      ))),
+    )),
+
+    // livecheck.regex {raw regular expression} / ordinary word
+    livecheck_regex_command: $ => prec(1, seq(
+      field('name', 'livecheck.regex'),
+      field('regex', repeat1(choice(
+        $.raw_braced_word,
+        $._word,
+      ))),
+    )),
 
     // PortSystem 1.0
     portsystem_command: $ => prec(1, seq(
@@ -86,26 +125,29 @@ module.exports = grammar({
       field('variant', $._word),
       repeat(choice(
         seq('requires', field('requires', repeat1($._variant_word))),
-        seq('conflicts', field('conflicts', repeat1($._variant_word))),
-        seq('description', field('description', $._word)),
+        seq('conflicts', field('conflicts', repeat1($._word))),
+        seq('description', field('description', repeat1($._word))),
       )),
-      field('body', $.braced_word),
+      field('body', $._word),
     )),
 
     // Plain words only
     // a "{" here must start the variant body
-    _variant_word: $ => choice(
-      $.simple_word,
-      $.variable_substitution,
-      $.quoted_word,
+    _variant_word: $ => seq(
+      optional($.unpack),
+      choice(
+        $.simple_word,
+        $.variable_substitution,
+        $.quoted_word,
+      ),
     ),
 
     // platform darwin { ... }
     // platform darwin 23 { ... }
     platform_command: $ => prec(1, seq(
       field('name', 'platform'),
-      field('platform', $._word),
-      optional(field('arch', $._word)),
+      field('platform', $.simple_word),
+      repeat(field('arch', $.simple_word)),
       field('body', $.braced_word),
     )),
 
@@ -127,6 +169,7 @@ module.exports = grammar({
     if_command: $ => prec.right(seq(
       field('name', 'if'),
       field('condition', $._word),
+      optional('then'),
       field('consequence', $._word),
       repeat($.elseif_clause),
       optional($.else_clause),
@@ -135,6 +178,7 @@ module.exports = grammar({
     elseif_clause: $ => seq(
       'elseif',
       field('condition', $._word),
+      optional('then'),
       field('consequence', $._word),
     ),
 
@@ -149,8 +193,8 @@ module.exports = grammar({
     foreach_command: $ => prec.right(seq(
       field('name', 'foreach'),
       repeat1(seq(
-        field('variables', $._word),
-        field('list', $._word),
+        field('variables', $._word_simple),
+        field('list', $._word_simple),
       )),
       field('body', $._word),
     )),
@@ -184,8 +228,10 @@ module.exports = grammar({
       ),
     )),
 
-    _switch_option: _ => choice(
-      '--', '-exact', '-glob', '-regexp', '-nocase', '-matchvar', '-indexvar',
+    _switch_option: $ => choice(
+      '--', '-exact', '-glob', '-regexp', '-nocase',
+      seq('-matchvar', field('matchvar', $._word_simple)),
+      seq('-indexvar', field('indexvar', $._word_simple)),
     ),
 
     switch_pair: $ => seq(
@@ -198,7 +244,7 @@ module.exports = grammar({
       field('name', 'proc'),
       field('proc_name', $._word),
       field('parameters', $._word),
-      field('body', $.braced_word),
+      field('body', $.braced_script),
     )),
 
     // Options whose value is a plain word list
@@ -208,10 +254,7 @@ module.exports = grammar({
         'platforms',
         'maintainers',
       )),
-      field('value', repeat1(choice(
-        $.simple_word,
-        $.braced_word_simple,
-      ))),
+      field('value', repeat1($._word)),
     ),
 
     _command_generic: $ => prec(-1, seq(
@@ -228,8 +271,12 @@ module.exports = grammar({
       choice(
         $.braced_word,
         $._concat_word,
+        $.negated_word,
       ),
     ),
+
+    // Leading '!' negation on a word (e.g. `if !{$result}`, `if ![cmd]`, `if !$x`)
+    negated_word: $ => seq('!', $._word),
 
     // Word parts joined without whitespace ($a$b)
     _word_simple: $ => interleaved1(
@@ -248,9 +295,10 @@ module.exports = grammar({
       choice(
         $.escaped_character,
         $.command_substitution,
-        seq($.simple_word, optional($.array_index)),
+        $.simple_word,
         $.quoted_word,
         $.variable_substitution,
+        $.braced_word,
       ),
       $._concat,
     ),
@@ -261,14 +309,21 @@ module.exports = grammar({
       '$',
       choice(
         seq('{', /[^}]+/, '}'),
-        $.simple_word,
+        $.variable_name,
       ),
       optional($.array_index),
     ),
 
+    variable_name: _ => /[^$\s\\\[\]{}();"]+/,
+
     // Braces quote literally;
     // the content is a command script
     braced_word: $ => seq('{', optional(seq(
+      interleaved1($._command, repeat1($._terminator)),
+      repeat($._terminator),
+    )), '}'),
+
+    braced_script: $ => seq('{', optional(seq(
       interleaved1($._command, repeat1($._terminator)),
       repeat($._terminator),
     )), '}'),
@@ -282,16 +337,19 @@ module.exports = grammar({
         $._quoted_word_content,
         $.command_substitution,
         $.escaped_character,
+        $._quoted_dollar_command,
       )),
-      '"',
+      choice('"', $._quoted_dollar_end),
     ),
 
     escaped_character: _ => /\\./,
 
-    _quoted_word_content: _ => token(prec(-1, /[^$\\\[\]"]+/)),
+    _quoted_word_content: _ => token(prec(-1, /[^$\\\["]+/)),
+    _quoted_dollar_end: _ => /\$"/,
+    _quoted_dollar_command: $ => seq(token('$['), $._command, ']'),
 
     command_substitution: $ => seq('[', $._command, ']'),
 
-    simple_word: _ => /[^!$\s\\\[\]{}();"]+/,
+    simple_word: _ => /[^$\s\\\[\]{};"]+/,
   },
 });
