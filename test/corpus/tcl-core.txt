@@ -1,0 +1,590 @@
+================================================================================
+simple words, punctuation, exclamation, parens
+================================================================================
+
+x foo!bar
+x a!=b
+x !cond
+x ![cmd arg]
+x a(b)c
+x (a b)
+x a(b)
+x +
+x -x
+x ==
+x ne
+x &&
+x ||
+x ~
+x *x
+x ?x:
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (negated_word
+        (command_substitution
+          (command
+            (simple_word)
+            (word_list
+              (simple_word)))))))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word))))
+
+================================================================================
+variables, concatenation, substitutions, escapes, quotes
+================================================================================
+
+x $a $a$b $a1 $a(1) $a($k) $a(${k}) $a::b $::ns::x $a ${a}b a${a} ${a}${b}
+x ${a} $a_1 ${a.b} ${a}
+x [cmd arg] [cmd [nested]] pre[x]post
+x \[x\] \$a \{x\} \} \{ \\ \" \n \- \! \x
+x "a $b [c] \[ \] \" \\ \n a$b$c" x"a"x
+x {a} {a b} {a\}b} {a\{b} {*}x
+x {*}${list} {*}{a b}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (simple_word)
+    (word_list
+      (variable_substitution
+        (variable_name))
+      (variable_substitution
+        (variable_name))
+      (variable_substitution
+        (variable_name))
+      (variable_substitution
+        (variable_name))
+      (variable_substitution
+        (variable_name))
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (simple_word)
+      (variable_substitution)
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (variable_substitution
+        (variable_name))
+      (variable_substitution
+        (variable_name))
+      (variable_substitution)
+      (simple_word)
+      (simple_word)
+      (variable_substitution)
+      (variable_substitution)
+      (variable_substitution)))
+  (command
+    (simple_word)
+    (word_list
+      (variable_substitution)
+      (variable_substitution
+        (variable_name))
+      (variable_substitution)
+      (variable_substitution)))
+  (command
+    (simple_word)
+    (word_list
+      (command_substitution
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (command_substitution
+        (command
+          (simple_word)
+          (word_list
+            (command_substitution
+              (command
+                (simple_word))))))
+      (simple_word)
+      (command_substitution
+        (command
+          (simple_word)))
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (escaped_character)
+      (simple_word)
+      (escaped_character)
+      (escaped_character)
+      (simple_word)
+      (escaped_character)
+      (simple_word)
+      (escaped_character)
+      (escaped_character)
+      (escaped_character)
+      (escaped_character)
+      (escaped_character)
+      (escaped_character)
+      (escaped_character)
+      (escaped_character)
+      (escaped_character)))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (variable_substitution
+          (variable_name))
+        (command_substitution
+          (command
+            (simple_word)))
+        (escaped_character)
+        (escaped_character)
+        (escaped_character)
+        (escaped_character)
+        (escaped_character)
+        (variable_substitution
+          (variable_name))
+        (variable_substitution
+          (variable_name)))
+      (simple_word)
+      (quoted_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (braced_word
+        (command
+          (simple_word)))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (braced_word
+        (command
+          (simple_word)
+          (escaped_character)
+          (simple_word)))
+      (braced_word
+        (command
+          (simple_word)
+          (escaped_character)
+          (simple_word)))
+      (unpack)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (unpack)
+      (variable_substitution)
+      (unpack)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word)))))))
+
+================================================================================
+command separators, terminators, comments, line continuations
+================================================================================
+
+name foo; version 1;
+name foo;version 1
+x a;b
+x a ; b
+# comment with ; and [ ] { } $x
+x still_after_comment
+x a \
+   b
+x a \
+   b ; y
+x a \
+
+x a \
+
+x a;# c
+x a ;# c
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word))
+  (comment)
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (comment)
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (comment))
+
+================================================================================
+no trailing newline at EOF
+================================================================================
+
+name foo
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (simple_word)
+    (word_list
+      (simple_word))))
+
+================================================================================
+comment backslash-newline continuation (LF + CRLF)
+================================================================================
+
+# comment \
+still_comment
+puts done
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (command
+    (simple_word)
+    (word_list
+      (simple_word))))
+
+================================================================================
+braced words in concatenated words
+================================================================================
+
+x{a} x{a}b x a{b} x a{b}c x *.{a,b} x *.{a,b}c
+x *.{css,html,txt} x {*/,}Makefile x [glob ${prefix}/*.{a,b}]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (simple_word)
+    (braced_word
+      (command
+        (simple_word)))
+    (word_list
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))
+      (simple_word)
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))
+      (simple_word)
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))
+      (simple_word)
+      (simple_word)
+      (command_substitution
+        (command
+          (simple_word)
+          (word_list
+            (variable_substitution)
+            (simple_word)
+            (braced_word
+              (command
+                (simple_word)))))))))
+
+================================================================================
+literal dollar before closing quote
+================================================================================
+
+x "${extension}$"
+x "a$"
+x "a$b$"
+x "$"
+x "$a$"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (variable_substitution))))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word)))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (variable_substitution
+          (variable_name)))))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word)))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (variable_substitution
+          (variable_name))))))
+
+================================================================================
+reinplace raw braced patterns
+================================================================================
+
+reinplace {s|@bindir@|$(prefix)/bin|} ${file}
+reinplace {s/(aclocal|automake)-\${am__api_version}/\1/} ${file}
+reinplace -E {s|LDFLAGS = \$\(LDFLAGS_STATIC\)|LDFLAGS += $(LDFLAGS_STATIC)|} ${file}
+reinplace {s|install -t $(DESTDIR)${prefix}/lib $(SHLIB)|install $(SHLIB) $(DESTDIR)${prefix}/lib|} ${file}
+reinplace {s|docdir = $(prefix)/doc/Mowitz|docdir = $(datadir)/doc/Mowitz|} ${file}
+reinplace {s|const char executable2\[\] = "./mega-cmd";|const char executable2[] = "./mega-cmd-server";|} ${file}
+reinplace ordinary ${file}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (reinplace_command
+      (raw_braced_word)
+      (variable_substitution)))
+  (command
+    (reinplace_command
+      (raw_braced_word)
+      (variable_substitution)))
+  (command
+    (reinplace_command
+      (simple_word)
+      (raw_braced_word)
+      (variable_substitution)))
+  (command
+    (reinplace_command
+      (raw_braced_word)
+      (variable_substitution)))
+  (command
+    (reinplace_command
+      (raw_braced_word)
+      (variable_substitution)))
+  (command
+    (reinplace_command
+      (raw_braced_word)
+      (variable_substitution)))
+  (command
+    (reinplace_command
+      (simple_word)
+      (variable_substitution))))
+
+================================================================================
+literal dollar + command substitution in quoted words
+================================================================================
+
+x "$[x]"
+x "a$[x]"
+x "a$[x]b"
+x "a$[x y]"
+x "a$[x [y]]"
+x "$[x]$"
+x "$[x]a"
+x "CFLAGS=-I${prefix}/include -I$[boost::include_dir]"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (command
+          (simple_word)))))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (command
+          (simple_word)))))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (command
+          (simple_word)))))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (command
+          (simple_word)
+          (word_list
+            (command_substitution
+              (command
+                (simple_word))))))))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (command
+          (simple_word)))))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (command
+          (simple_word)))))
+  (command
+    (simple_word)
+    (word_list
+      (quoted_word
+        (variable_substitution)
+        (command
+          (simple_word))))))

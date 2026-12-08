@@ -1,0 +1,769 @@
+================================================================================
+if / elseif / else, nested, expr-ish conditions, negation, parens
+================================================================================
+
+if {${x} == 1} {
+    puts hi
+} elseif {${x} == 2} {
+    puts two
+} elseif ![variant_isset docs] {
+} else {
+    puts other
+}
+
+if {![variant_isset docs]} {
+}
+if {${perl5.major} != ""} {
+}
+if {($x == 1) || ![string match a $y]} {
+}
+if {${os.major} == 10 && ${os.platform} eq "darwin"} {
+}
+if {[vercmp $xcodeversion 10.0] < 0} {
+}
+if {${universal_possible} && [variant_isset universal]} {
+}
+if {!$result} {
+}
+if {[info exists x]} { }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (if_command
+      (braced_word
+        (command
+          (variable_substitution)
+          (word_list
+            (simple_word)
+            (simple_word))))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (elseif_clause
+        (braced_word
+          (command
+            (variable_substitution)
+            (word_list
+              (simple_word)
+              (simple_word))))
+        (braced_word
+          (command
+            (simple_word)
+            (word_list
+              (simple_word)))))
+      (elseif_clause
+        (negated_word
+          (command_substitution
+            (command
+              (simple_word)
+              (word_list
+                (simple_word)))))
+        (braced_word))
+      (else_clause
+        (braced_word
+          (command
+            (simple_word)
+            (word_list
+              (simple_word)))))))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (negated_word
+            (command_substitution
+              (command
+                (simple_word)
+                (word_list
+                  (simple_word)))))))
+      (braced_word)))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (variable_substitution)
+          (word_list
+            (simple_word)
+            (quoted_word))))
+      (braced_word)))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (simple_word)
+          (variable_substitution
+            (variable_name))
+          (word_list
+            (simple_word)
+            (simple_word)
+            (simple_word)
+            (negated_word
+              (command_substitution
+                (command
+                  (simple_word)
+                  (word_list
+                    (simple_word)
+                    (simple_word)
+                    (variable_substitution
+                      (variable_name)))))))))
+      (braced_word)))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (variable_substitution)
+          (word_list
+            (simple_word)
+            (simple_word)
+            (simple_word)
+            (variable_substitution)
+            (simple_word)
+            (quoted_word))))
+      (braced_word)))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (command_substitution
+            (command
+              (simple_word)
+              (word_list
+                (variable_substitution
+                  (variable_name))
+                (simple_word))))
+          (word_list
+            (simple_word)
+            (simple_word))))
+      (braced_word)))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (variable_substitution)
+          (word_list
+            (simple_word)
+            (command_substitution
+              (command
+                (simple_word)
+                (word_list
+                  (simple_word)))))))
+      (braced_word)))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (negated_word
+            (variable_substitution
+              (variable_name)))))
+      (braced_word)))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (command_substitution
+            (command
+              (simple_word)
+              (word_list
+                (simple_word)
+                (simple_word))))))
+      (braced_word))))
+
+================================================================================
+foreach: vars, lists, multiple, braced lists, body separators
+================================================================================
+
+foreach x {a b c} {
+    puts $x
+}
+foreach {k v} $pairs {
+}
+foreach x $l1 y $l2 {
+}
+foreach stage {configure build destroot test} {
+    ${stage}.env-append PATH=x
+}
+foreach php {php73 php74 php80} {
+    variant ${php} description "Use ${php}" {
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (foreach_command
+      (simple_word)
+      (braced_word_simple
+        (simple_word)
+        (simple_word)
+        (simple_word))
+      (braced_word_simple
+        (simple_word)
+        (variable_substitution
+          (variable_name)))
+      (simple_word)
+      (braced_word_simple
+        (simple_word)
+        (simple_word))
+      (variable_substitution
+        (variable_name))
+      (braced_word)))
+  (command
+    (foreach_command
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (braced_word)))
+  (command
+    (foreach_command
+      (simple_word)
+      (braced_word_simple
+        (simple_word)
+        (simple_word)
+        (simple_word)
+        (simple_word))
+      (braced_word_simple
+        (variable_substitution)
+        (simple_word)
+        (simple_word))
+      (simple_word)
+      (simple_word)
+      (braced_word_simple
+        (simple_word)
+        (simple_word)
+        (simple_word))
+      (braced_word
+        (command
+          (variant_command
+            (variable_substitution)
+            (quoted_word
+              (variable_substitution))
+            (braced_word)))))))
+
+================================================================================
+while, for, switch
+================================================================================
+
+while {$x < 10} {
+    incr x
+}
+
+for {set i 0} {$i < 10} {incr i} {
+    puts $i
+}
+
+switch $x {
+    a { puts a }
+    b* { puts b }
+    default { puts d }
+}
+switch -glob $x {
+    a { }
+    b { }
+}
+switch -- $x a { } b { }
+switch -nocase -glob $x a { } b { }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (while_command
+      (braced_word
+        (command
+          (variable_substitution
+            (variable_name))
+          (word_list
+            (simple_word)
+            (simple_word))))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))))
+  (command
+    (for_command
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word)
+            (simple_word))))
+      (braced_word
+        (command
+          (variable_substitution
+            (variable_name))
+          (word_list
+            (simple_word)
+            (simple_word))))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (variable_substitution
+              (variable_name)))))))
+  (command
+    (switch_command
+      (variable_substitution
+        (variable_name))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (braced_word
+              (command
+                (simple_word)
+                (word_list
+                  (simple_word))))))
+        (command
+          (simple_word)
+          (word_list
+            (braced_word
+              (command
+                (simple_word)
+                (word_list
+                  (simple_word))))))
+        (command
+          (simple_word)
+          (word_list
+            (braced_word
+              (command
+                (simple_word)
+                (word_list
+                  (simple_word)))))))))
+  (command
+    (switch_command
+      (variable_substitution
+        (variable_name))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (braced_word)))
+        (command
+          (simple_word)
+          (word_list
+            (braced_word))))))
+  (command
+    (switch_command
+      (variable_substitution
+        (variable_name))
+      (switch_pair
+        (simple_word)
+        (braced_word))
+      (switch_pair
+        (simple_word)
+        (braced_word))))
+  (command
+    (switch_command
+      (variable_substitution
+        (variable_name))
+      (switch_pair
+        (simple_word)
+        (braced_word))
+      (switch_pair
+        (simple_word)
+        (braced_word)))))
+
+================================================================================
+proc: name, params (nested defaults, args), body, comments
+================================================================================
+
+proc p {} { }
+proc p a { puts $a }
+proc p {a b} { return $a }
+proc p {a {b 1} args} {
+    puts $a
+} ;# trailing
+proc p::x {a} { }
+proc p {a {b {nested}}} { }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (proc_command
+      (simple_word)
+      (braced_word)
+      (braced_script)))
+  (command
+    (proc_command
+      (simple_word)
+      (simple_word)
+      (braced_script
+        (command
+          (simple_word)
+          (word_list
+            (variable_substitution
+              (variable_name)))))))
+  (command
+    (proc_command
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (braced_script
+        (command
+          (simple_word)
+          (word_list
+            (variable_substitution
+              (variable_name)))))))
+  (command
+    (proc_command
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (braced_word
+              (command
+                (simple_word)
+                (word_list
+                  (simple_word))))
+            (simple_word))))
+      (braced_script
+        (command
+          (simple_word)
+          (word_list
+            (variable_substitution
+              (variable_name)))))))
+  (comment)
+  (command
+    (proc_command
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))
+      (braced_script)))
+  (command
+    (proc_command
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (braced_word
+              (command
+                (simple_word)
+                (word_list
+                  (braced_word
+                    (command
+                      (simple_word)))))))))
+      (braced_script))))
+
+================================================================================
+catch / try / eval / expr / uplevel / regexp (generic but tolerate)
+================================================================================
+
+catch {error hi} result options
+catch {uplevel 1 [list set x 1]}
+try { risky } on error {e} { puts $e } finally { cleanup }
+try { } catch {*}msg { } finally { }
+eval { puts hi }
+expr {1 + 2 * 3}
+set x [expr {$a + $b}]
+regexp {([0-9.]+)} $s m
+regsub {(\[0-9.\]+)} $s \1 out
+uplevel 1 { puts hi }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (simple_word)
+    (word_list
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word)
+            (command_substitution
+              (command
+                (simple_word)
+                (word_list
+                  (simple_word)
+                  (simple_word)
+                  (simple_word)))))))))
+  (command
+    (simple_word)
+    (word_list
+      (braced_word
+        (command
+          (simple_word)))
+      (simple_word)
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (variable_substitution
+              (variable_name)))))
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)))))
+  (command
+    (simple_word)
+    (word_list
+      (braced_word)
+      (simple_word)
+      (unpack)
+      (simple_word)
+      (braced_word)
+      (simple_word)
+      (braced_word)))
+  (command
+    (simple_word)
+    (word_list
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))))
+  (command
+    (simple_word)
+    (word_list
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word)
+            (simple_word)
+            (simple_word)
+            (simple_word))))))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (command_substitution
+        (command
+          (simple_word)
+          (word_list
+            (braced_word
+              (command
+                (variable_substitution
+                  (variable_name))
+                (word_list
+                  (simple_word)
+                  (variable_substitution
+                    (variable_name))))))))))
+  (command
+    (simple_word)
+    (word_list
+      (braced_word
+        (command
+          (simple_word)
+          (command_substitution
+            (command
+              (simple_word)))
+          (simple_word)))
+      (variable_substitution
+        (variable_name))
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (braced_word
+        (command
+          (simple_word)
+          (escaped_character)
+          (simple_word)
+          (escaped_character)
+          (simple_word)))
+      (variable_substitution
+        (variable_name))
+      (escaped_character)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word)))))))
+
+================================================================================
+if / elseif optional then
+================================================================================
+
+if {$x} then {puts yes}
+if {$x} then {puts yes} else {puts no}
+if {$x} then {puts yes} elseif {$y} then {puts other}
+if {$x} then {puts yes} elseif {$y} {puts other} else {puts no}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (if_command
+      (braced_word
+        (command
+          (variable_substitution
+            (variable_name))))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (variable_substitution
+            (variable_name))))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (else_clause
+        (braced_word
+          (command
+            (simple_word)
+            (word_list
+              (simple_word)))))))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (variable_substitution
+            (variable_name))))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (elseif_clause
+        (braced_word
+          (command
+            (variable_substitution
+              (variable_name))))
+        (braced_word
+          (command
+            (simple_word)
+            (word_list
+              (simple_word)))))))
+  (command
+    (if_command
+      (braced_word
+        (command
+          (variable_substitution
+            (variable_name))))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (elseif_clause
+        (braced_word
+          (command
+            (variable_substitution
+              (variable_name))))
+        (braced_word
+          (command
+            (simple_word)
+            (word_list
+              (simple_word)))))
+      (else_clause
+        (braced_word
+          (command
+            (simple_word)
+            (word_list
+              (simple_word))))))))
+
+================================================================================
+switch -matchvar / -indexvar arguments
+================================================================================
+
+switch -matchvar m $x { a { } }
+switch -matchvar m -nocase $x { a { } }
+switch -matchvar m -indexvar i $x { a { } }
+switch -matchvar m -indexvar i -nocase $x { a { } }
+switch -matchvar {m} -indexvar {i} -- $x { a { } }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (switch_command
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (braced_word))))))
+  (command
+    (switch_command
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (braced_word))))))
+  (command
+    (switch_command
+      (simple_word)
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (braced_word))))))
+  (command
+    (switch_command
+      (simple_word)
+      (simple_word)
+      (variable_substitution
+        (variable_name))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (braced_word))))))
+  (command
+    (switch_command
+      (braced_word_simple
+        (simple_word))
+      (braced_word_simple
+        (simple_word))
+      (variable_substitution
+        (variable_name))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (braced_word)))))))

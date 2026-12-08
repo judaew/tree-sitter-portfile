@@ -1,0 +1,572 @@
+================================================================================
+PortSystem, PortGroup, name/version, options, checksums
+================================================================================
+
+PortSystem          1.0
+PortGroup           github 1.0
+
+name                foo
+version             1.0
+revision            0
+categories          devel www
+maintainers         {judaew @judaew} openmaintainer
+maintainers         nomaintainer
+maintainers         none
+license             MIT
+license             {*}${license}
+license             BSD-3-Clause OR MIT
+platforms           darwin
+platforms           "darwin >= [zig_toolchain.min_darwin ${zig_series}]"
+description         Foo bar
+long_description    Foo bar baz (qux) \
+                    more text
+homepage            https://example.com/?a=b;c
+checksums           sha256 abc \
+                    rmd160 def \
+                    size   123
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (portsystem_command
+      (simple_word)))
+  (command
+    (portgroup_command
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)))
+  (command
+    (braced_word
+      (command
+        (simple_word)
+        (word_list
+          (simple_word))))
+    (simple_word))
+  (command
+    (simple_word))
+  (command
+    (simple_word))
+  (command
+    (simple_word))
+  (command
+    (unpack)
+    (variable_substitution))
+  (command
+    (simple_word)
+    (simple_word)
+    (simple_word))
+  (command
+    (simple_word))
+  (command
+    (quoted_word
+      (command_substitution
+        (command
+          (simple_word)
+          (word_list
+            (variable_substitution))))))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word))))
+
+================================================================================
+_append _prepend _delete _replace _strsed modifiers, {*}
+================================================================================
+
+depends_lib-append      port:foo port:bar
+depends_lib-prepend     port:baz
+configure.args-append   --enable-x
+configure.args-delete   --disable-x
+configure.args-replace  a b
+configure.args-strsed   a b
+destroot.args-append    {*}${extra}
+license                 {*}${license_string}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (unpack)
+      (variable_substitution)))
+  (command
+    (unpack)
+    (variable_substitution)))
+
+================================================================================
+variant: description requires conflicts, braced + multiword, body
+================================================================================
+
+variant gcc11 description "GCC 11" requires boost conflicts clang {
+    depends_lib-append port:gcc11
+}
+
+variant x11 conflicts {*}${x11conflicts} {
+    depends_lib-append port:tk
+}
+
+variant autoactivate description automatically activate the character mappings {
+}
+
+variant universal description {Build universal} requires a conflicts b {
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (variant_command
+      (simple_word)
+      (quoted_word)
+      (simple_word)
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (simple_word)
+      (simple_word)
+      (unpack)
+      (variable_substitution)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (braced_word)
+      (simple_word)
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))
+      (simple_word)
+      (simple_word)
+      (braced_word))))
+
+================================================================================
+subport, platform (darwin/macosx, os_version, arch, powerpc...), phase hooks
+================================================================================
+
+subport foo-bar {
+    name foo-bar
+}
+
+platform darwin {
+}
+platform darwin powerpc {
+}
+platform darwin 10 {
+}
+platform darwin 10 powerpc {
+}
+platform macosx {
+}
+
+pre-fetch { }
+post-fetch { }
+pre-checksum { }
+post-checksum { }
+pre-extract { }
+post-extract { }
+pre-patch { }
+post-patch { }
+pre-configure { }
+post-configure { }
+pre-build { }
+post-build { }
+pre-test { }
+post-test { }
+pre-destroot { }
+post-destroot { }
+pre-archive { }
+post-archive { }
+pre-install { }
+post-install { }
+pre-activate { }
+post-activate { }
+pre-deactivate { }
+post-deactivate { }
+fetch { }
+checksum { }
+extract { }
+patch { }
+configure { }
+build { }
+test { }
+destroot { }
+archive { }
+install { }
+activate { }
+deactivate { }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (subport_command
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))))
+  (command
+    (platform_command
+      (simple_word)
+      (braced_word)))
+  (command
+    (platform_command
+      (simple_word)
+      (simple_word)
+      (braced_word)))
+  (command
+    (platform_command
+      (simple_word)
+      (simple_word)
+      (braced_word)))
+  (command
+    (platform_command
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (braced_word)))
+  (command
+    (platform_command
+      (simple_word)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word)))
+  (command
+    (phase_hook
+      (phase_name)
+      (braced_word))))
+
+================================================================================
+livecheck.regex raw braced regex + ordinary words
+================================================================================
+
+livecheck.regex {([^"]+)}
+livecheck.regex {[[:space:]]+}
+livecheck.regex {releases/expanded_assets/([^"]+)"}
+livecheck.regex {archive/refs/tags/v?([^"]+)\.tar\.gz}
+livecheck.regex {\[\]}
+livecheck.regex {\d{4}-\d{2}-\d{2}}
+livecheck.regex {a}b
+livecheck.regex {a} b
+livecheck.regex foo
+livecheck.regex foo bar
+livecheck.regex $x
+livecheck.regex "x$y"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (livecheck_regex_command
+      (raw_braced_word)))
+  (command
+    (livecheck_regex_command
+      (raw_braced_word)))
+  (command
+    (livecheck_regex_command
+      (raw_braced_word)))
+  (command
+    (livecheck_regex_command
+      (raw_braced_word)))
+  (command
+    (livecheck_regex_command
+      (raw_braced_word)))
+  (command
+    (livecheck_regex_command
+      (raw_braced_word)))
+  (command
+    (livecheck_regex_command
+      (raw_braced_word)
+      (simple_word)))
+  (command
+    (livecheck_regex_command
+      (raw_braced_word)
+      (simple_word)))
+  (command
+    (livecheck_regex_command
+      (simple_word)))
+  (command
+    (livecheck_regex_command
+      (simple_word)
+      (simple_word)))
+  (command
+    (livecheck_regex_command
+      (variable_substitution
+        (variable_name))))
+  (command
+    (livecheck_regex_command
+      (quoted_word
+        (variable_substitution
+          (variable_name))))))
+
+================================================================================
+variant conflicts accepts full words
+================================================================================
+
+variant a conflicts {*}[ldelete $xs $x] { }
+variant a conflicts {*}${xs} { }
+variant a conflicts {*}[ldelete $xs $x] description "x" { }
+variant a conflicts a b { }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (variant_command
+      (simple_word)
+      (unpack)
+      (command_substitution
+        (command
+          (simple_word)
+          (word_list
+            (variable_substitution
+              (variable_name))
+            (variable_substitution
+              (variable_name)))))
+      (braced_word)
+      (simple_word)
+      (simple_word)
+      (unpack)
+      (variable_substitution)
+      (braced_word)
+      (simple_word)
+      (simple_word)
+      (unpack)
+      (command_substitution
+        (command
+          (simple_word)
+          (word_list
+            (variable_substitution
+              (variable_name))
+            (variable_substitution
+              (variable_name)))))
+      (quoted_word)
+      (braced_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (simple_word)
+      (braced_word))))
