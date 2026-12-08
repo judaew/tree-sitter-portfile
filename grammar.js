@@ -98,8 +98,13 @@ module.exports = grammar({
     )),
 
     // livecheck.regex {raw regular expression} / ordinary word
+    // PortGroups expose *.livecheck.regex aliases (github.livecheck.regex,
+    // gitlab.livecheck.regex, ...); their regexp arguments use the same syntax.
     livecheck_regex_command: $ => prec(1, seq(
-      field('name', 'livecheck.regex'),
+      field('name', choice(
+        'livecheck.regex',
+        alias(token(prec(1, /[^$\s\\\[\]{}();"]+\.livecheck\.regex/)), $.simple_word),
+      )),
       field('regex', repeat1(choice(
         $.raw_braced_word,
         $._word,

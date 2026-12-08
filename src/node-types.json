@@ -805,6 +805,10 @@
           {
             "type": "livecheck.regex",
             "named": false
+          },
+          {
+            "type": "simple_word",
+            "named": true
           }
         ]
       },

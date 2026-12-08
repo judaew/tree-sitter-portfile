@@ -181,8 +181,29 @@
             "type": "FIELD",
             "name": "name",
             "content": {
-              "type": "STRING",
-              "value": "livecheck.regex"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "livecheck.regex"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PREC",
+                      "value": 1,
+                      "content": {
+                        "type": "PATTERN",
+                        "value": "[^$\\s\\\\\\[\\]{}();\"]+\\.livecheck\\.regex"
+                      }
+                    }
+                  },
+                  "named": true,
+                  "value": "simple_word"
+                }
+              ]
             }
           },
           {
