@@ -194,8 +194,9 @@ variant universal description {Build universal} requires a conflicts b {
         (command
           (simple_word)
           (word_list
-            (simple_word))))
-      (simple_word)
+            (simple_word))))))
+  (command
+    (variant_command
       (simple_word)
       (unpack)
       (variable_substitution)
@@ -203,16 +204,18 @@ variant universal description {Build universal} requires a conflicts b {
         (command
           (simple_word)
           (word_list
-            (simple_word))))
+            (simple_word))))))
+  (command
+    (variant_command
       (simple_word)
       (simple_word)
       (simple_word)
       (simple_word)
       (simple_word)
       (simple_word)
-      (simple_word)
-      (braced_word)
-      (simple_word)
+      (braced_word)))
+  (command
+    (variant_command
       (simple_word)
       (braced_word
         (command
@@ -222,6 +225,50 @@ variant universal description {Build universal} requires a conflicts b {
       (simple_word)
       (simple_word)
       (braced_word))))
+
+================================================================================
+variant description braced does not swallow body or following commands
+================================================================================
+
+variant all_arches description {Download files for all arches} {
+    distfiles foo
+}
+
+checksums-append bar
+use_configure no
+github.livecheck.regex {([0-9.]+)}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command
+    (variant_command
+      (simple_word)
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word)
+            (simple_word)
+            (simple_word)
+            (simple_word))))
+      (braced_word
+        (command
+          (simple_word)
+          (word_list
+            (simple_word))))))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (simple_word)
+    (word_list
+      (simple_word)))
+  (command
+    (livecheck_regex_command
+      (simple_word)
+      (raw_braced_word))))
 
 ================================================================================
 subport, platform (darwin/macosx, os_version, arch, powerpc...), phase hooks
@@ -560,13 +607,15 @@ variant a conflicts a b { }
               (variable_name))
             (variable_substitution
               (variable_name)))))
-      (braced_word)
-      (simple_word)
+      (braced_word)))
+  (command
+    (variant_command
       (simple_word)
       (unpack)
       (variable_substitution)
-      (braced_word)
-      (simple_word)
+      (braced_word)))
+  (command
+    (variant_command
       (simple_word)
       (unpack)
       (command_substitution
@@ -578,8 +627,9 @@ variant a conflicts a b { }
             (variable_substitution
               (variable_name)))))
       (quoted_word)
-      (braced_word)
-      (simple_word)
+      (braced_word)))
+  (command
+    (variant_command
       (simple_word)
       (simple_word)
       (simple_word)

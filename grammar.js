@@ -21,7 +21,6 @@ module.exports = grammar({
   word: $ => $.simple_word,
 
   conflicts: $ => [
-    [$.variant_command],
     [$.reinplace_command, $._concat_word],
     [$.variant_command, $._concat_word],
     [$.if_command, $._concat_word],
@@ -30,7 +29,6 @@ module.exports = grammar({
     [$.negated_word, $._concat_word],
     [$.foreach_command, $._concat_word],
     [$.switch_pair, $._concat_word],
-    [$._concat_word],
     [$.elseif_clause, $._concat_word],
     [$.else_clause, $._concat_word],
     [$._word_simple, $._concat_word],
@@ -125,25 +123,36 @@ module.exports = grammar({
     )),
 
     // variant gcc11 description "..." requires some conflicts other { ... }
-    variant_command: $ => prec.right(seq(
+    //
+    // The body is always a braced or quoted script, and option values never
+    // consume a braced word.  This keeps a trailing braced word (the body)
+    // from being swallowed by description, requires, or conflicts.
+    // description takes a single braced/quoted value or a run of plain words,
+    // as in "description automatically activate the character mappings".
+    variant_command: $ => seq(
       field('name', 'variant'),
       field('variant', $._word),
       repeat(choice(
         seq('requires', field('requires', repeat1($._variant_word))),
-        seq('conflicts', field('conflicts', repeat1($._word))),
-        seq('description', field('description', repeat1($._word))),
+        seq('conflicts', field('conflicts', repeat1($._variant_word))),
+        seq('description', field('description', choice(
+          $.braced_word,
+          $.quoted_word,
+          repeat1($._variant_word),
+        ))),
       )),
-      field('body', $._word),
-    )),
+      field('body', choice($.braced_word, $.quoted_word)),
+    ),
 
     // Plain words only
     // a "{" here must start the variant body
     _variant_word: $ => seq(
       optional($.unpack),
       choice(
+        $.escaped_character,
+        $.command_substitution,
         $.simple_word,
         $.variable_substitution,
-        $.quoted_word,
       ),
     ),
 
