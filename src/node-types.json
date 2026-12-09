@@ -35,6 +35,21 @@
     }
   },
   {
+    "type": "braced_script",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "command",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "braced_word",
     "named": true,
     "fields": {},
@@ -103,10 +118,6 @@
         "required": false,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -125,6 +136,10 @@
           {
             "type": "maintainers",
             "named": false
+          },
+          {
+            "type": "negated_word",
+            "named": true
           },
           {
             "type": "platforms",
@@ -153,11 +168,35 @@
         "required": false,
         "types": [
           {
-            "type": "braced_word_simple",
+            "type": "braced_word",
+            "named": true
+          },
+          {
+            "type": "command_substitution",
+            "named": true
+          },
+          {
+            "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
+            "named": true
+          },
+          {
+            "type": "quoted_word",
             "named": true
           },
           {
             "type": "simple_word",
+            "named": true
+          },
+          {
+            "type": "unpack",
+            "named": true
+          },
+          {
+            "type": "variable_substitution",
             "named": true
           }
         ]
@@ -180,6 +219,10 @@
           "named": true
         },
         {
+          "type": "livecheck_regex_command",
+          "named": true
+        },
+        {
           "type": "phase_hook",
           "named": true
         },
@@ -197,6 +240,10 @@
         },
         {
           "type": "proc_command",
+          "named": true
+        },
+        {
+          "type": "reinplace_command",
           "named": true
         },
         {
@@ -242,10 +289,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -255,6 +298,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -286,10 +333,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -299,6 +342,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -324,10 +371,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -337,6 +380,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -368,10 +415,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -381,6 +424,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -406,10 +453,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -419,6 +462,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -454,10 +501,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -467,6 +510,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -492,10 +539,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -505,6 +548,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -536,10 +583,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -549,6 +592,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -574,11 +621,7 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
-            "type": "braced_word",
+            "type": "braced_word_simple",
             "named": true
           },
           {
@@ -595,10 +638,6 @@
           },
           {
             "type": "simple_word",
-            "named": true
-          },
-          {
-            "type": "unpack",
             "named": true
           },
           {
@@ -622,11 +661,7 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
-            "type": "braced_word",
+            "type": "braced_word_simple",
             "named": true
           },
           {
@@ -646,10 +681,6 @@
             "named": true
           },
           {
-            "type": "unpack",
-            "named": true
-          },
-          {
             "type": "variable_substitution",
             "named": true
           }
@@ -666,10 +697,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -679,6 +706,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -704,10 +735,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -717,6 +744,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -764,6 +795,107 @@
     }
   },
   {
+    "type": "livecheck_regex_command",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "livecheck.regex",
+            "named": false
+          }
+        ]
+      },
+      "regex": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "braced_word",
+            "named": true
+          },
+          {
+            "type": "command_substitution",
+            "named": true
+          },
+          {
+            "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
+            "named": true
+          },
+          {
+            "type": "quoted_word",
+            "named": true
+          },
+          {
+            "type": "raw_braced_word",
+            "named": true
+          },
+          {
+            "type": "simple_word",
+            "named": true
+          },
+          {
+            "type": "unpack",
+            "named": true
+          },
+          {
+            "type": "variable_substitution",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "negated_word",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "braced_word",
+          "named": true
+        },
+        {
+          "type": "command_substitution",
+          "named": true
+        },
+        {
+          "type": "escaped_character",
+          "named": true
+        },
+        {
+          "type": "negated_word",
+          "named": true
+        },
+        {
+          "type": "quoted_word",
+          "named": true
+        },
+        {
+          "type": "simple_word",
+          "named": true
+        },
+        {
+          "type": "unpack",
+          "named": true
+        },
+        {
+          "type": "variable_substitution",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "phase_hook",
     "named": true,
     "fields": {
@@ -803,35 +935,7 @@
         "required": false,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
-            "type": "braced_word",
-            "named": true
-          },
-          {
-            "type": "command_substitution",
-            "named": true
-          },
-          {
-            "type": "escaped_character",
-            "named": true
-          },
-          {
-            "type": "quoted_word",
-            "named": true
-          },
-          {
             "type": "simple_word",
-            "named": true
-          },
-          {
-            "type": "unpack",
-            "named": true
-          },
-          {
-            "type": "variable_substitution",
             "named": true
           }
         ]
@@ -857,39 +961,11 @@
         ]
       },
       "platform": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
-            "type": "braced_word",
-            "named": true
-          },
-          {
-            "type": "command_substitution",
-            "named": true
-          },
-          {
-            "type": "escaped_character",
-            "named": true
-          },
-          {
-            "type": "quoted_word",
-            "named": true
-          },
-          {
             "type": "simple_word",
-            "named": true
-          },
-          {
-            "type": "unpack",
-            "named": true
-          },
-          {
-            "type": "variable_substitution",
             "named": true
           }
         ]
@@ -905,10 +981,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -918,6 +990,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -953,10 +1029,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -966,6 +1038,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1007,10 +1083,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1020,6 +1092,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1051,7 +1127,7 @@
         "required": true,
         "types": [
           {
-            "type": "braced_word",
+            "type": "braced_script",
             "named": true
           }
         ]
@@ -1071,10 +1147,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1084,6 +1156,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1109,10 +1185,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1122,6 +1194,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1153,6 +1229,10 @@
       "required": false,
       "types": [
         {
+          "type": "command",
+          "named": true
+        },
+        {
           "type": "command_substitution",
           "named": true
         },
@@ -1165,6 +1245,64 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "reinplace_command",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "braced_word",
+            "named": true
+          },
+          {
+            "type": "command_substitution",
+            "named": true
+          },
+          {
+            "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
+            "named": true
+          },
+          {
+            "type": "quoted_word",
+            "named": true
+          },
+          {
+            "type": "raw_braced_word",
+            "named": true
+          },
+          {
+            "type": "simple_word",
+            "named": true
+          },
+          {
+            "type": "unpack",
+            "named": true
+          },
+          {
+            "type": "variable_substitution",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "reinplace",
+            "named": false
+          }
+        ]
+      }
     }
   },
   {
@@ -1212,10 +1350,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1225,6 +1359,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1261,6 +1399,66 @@
           }
         ]
       },
+      "indexvar": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "braced_word_simple",
+            "named": true
+          },
+          {
+            "type": "command_substitution",
+            "named": true
+          },
+          {
+            "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "quoted_word",
+            "named": true
+          },
+          {
+            "type": "simple_word",
+            "named": true
+          },
+          {
+            "type": "variable_substitution",
+            "named": true
+          }
+        ]
+      },
+      "matchvar": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "braced_word_simple",
+            "named": true
+          },
+          {
+            "type": "command_substitution",
+            "named": true
+          },
+          {
+            "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "quoted_word",
+            "named": true
+          },
+          {
+            "type": "simple_word",
+            "named": true
+          },
+          {
+            "type": "variable_substitution",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -1276,10 +1474,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1289,6 +1483,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1340,10 +1538,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1353,6 +1547,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1388,7 +1586,7 @@
           "named": true
         },
         {
-          "type": "simple_word",
+          "type": "variable_name",
           "named": true
         }
       ]
@@ -1399,11 +1597,39 @@
     "named": true,
     "fields": {
       "body": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "braced_word",
+            "named": true
+          },
+          {
+            "type": "command_substitution",
+            "named": true
+          },
+          {
+            "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
+            "named": true
+          },
+          {
+            "type": "quoted_word",
+            "named": true
+          },
+          {
+            "type": "simple_word",
+            "named": true
+          },
+          {
+            "type": "unpack",
+            "named": true
+          },
+          {
+            "type": "variable_substitution",
             "named": true
           }
         ]
@@ -1413,11 +1639,31 @@
         "required": false,
         "types": [
           {
+            "type": "braced_word",
+            "named": true
+          },
+          {
+            "type": "command_substitution",
+            "named": true
+          },
+          {
+            "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
+            "named": true
+          },
+          {
             "type": "quoted_word",
             "named": true
           },
           {
             "type": "simple_word",
+            "named": true
+          },
+          {
+            "type": "unpack",
             "named": true
           },
           {
@@ -1431,10 +1677,6 @@
         "required": false,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1444,6 +1686,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1487,6 +1733,10 @@
             "named": true
           },
           {
+            "type": "unpack",
+            "named": true
+          },
+          {
             "type": "variable_substitution",
             "named": true
           }
@@ -1497,10 +1747,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1510,6 +1756,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1541,10 +1791,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1554,6 +1800,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1579,10 +1829,6 @@
         "required": true,
         "types": [
           {
-            "type": "array_index",
-            "named": true
-          },
-          {
             "type": "braced_word",
             "named": true
           },
@@ -1592,6 +1838,10 @@
           },
           {
             "type": "escaped_character",
+            "named": true
+          },
+          {
+            "type": "negated_word",
             "named": true
           },
           {
@@ -1633,10 +1883,6 @@
       "required": true,
       "types": [
         {
-          "type": "array_index",
-          "named": true
-        },
-        {
           "type": "braced_word",
           "named": true
         },
@@ -1646,6 +1892,10 @@
         },
         {
           "type": "escaped_character",
+          "named": true
+        },
+        {
+          "type": "negated_word",
           "named": true
         },
         {
@@ -1672,11 +1922,19 @@
     "named": false
   },
   {
+    "type": "!",
+    "named": false
+  },
+  {
     "type": "\"",
     "named": false
   },
   {
     "type": "$",
+    "named": false
+  },
+  {
+    "type": "$[",
     "named": false
   },
   {
@@ -1817,6 +2075,10 @@
     "named": false
   },
   {
+    "type": "livecheck.regex",
+    "named": false
+  },
+  {
     "type": "maintainers",
     "named": false
   },
@@ -1933,6 +2195,14 @@
     "named": false
   },
   {
+    "type": "raw_braced_word",
+    "named": true
+  },
+  {
+    "type": "reinplace",
+    "named": false
+  },
+  {
     "type": "requires",
     "named": false
   },
@@ -1953,7 +2223,15 @@
     "named": false
   },
   {
+    "type": "then",
+    "named": false
+  },
+  {
     "type": "unpack",
+    "named": true
+  },
+  {
+    "type": "variable_name",
     "named": true
   },
   {
