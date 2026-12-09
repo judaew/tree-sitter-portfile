@@ -1,15 +1,30 @@
-CC 	:= cc
-CFLAGS 	:= -shared -fPIC -Isrc
+CC ?= cc
 
 NAME	:= portfile
-LIB 	:= libtree-sitter-$(NAME).so
-
-SRC	:= src/parser.c src/scanner.c
 BUILD	:= build
+SRC_DIR	:= src
+
+UNAME_S ?= $(shell uname -s)
+
+ifeq ($(UNAME_S),Darwin)
+LIB_EXT		?= dylib
+SHARED_LDFLAGS	?= -dynamiclib
+else
+LIB_EXT		?= so
+SHARED_LDFLAGS	?= -shared
+endif
+
+LIB	:= libtree-sitter-$(NAME).$(LIB_EXT)
+SRC	:= $(SRC_DIR)/parser.c $(SRC_DIR)/scanner.c
 TARGET	:= $(BUILD)/$(LIB)
 
-EMACS_TREESIT 	:= $(HOME)/.emacs.d/tree-sitter
+EMACS_TREESIT	:= $(HOME)/.emacs.d/tree-sitter
 EMACS_TARGET	:= $(EMACS_TREESIT)/$(LIB)
+
+CPPFLAGS ?=
+CFLAGS	 ?=
+LDFLAGS	 ?=
+LDLIBS	 ?=
 
 .PHONY: all build test clean emacs
 
@@ -17,17 +32,17 @@ all: build
 
 build: $(TARGET)
 
-$(TARGET): $(SRC)
-	@mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) $(SRC) -o $@
+$(TARGET): $(SRC) $(SRC_DIR)/tree_sitter/parser.h
+	@mkdir -p "$(BUILD)"
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -fPIC -I$(SRC_DIR) $(SRC) $(SHARED_LDFLAGS) -o "$@" $(LDLIBS)
 
 test:
 	tree-sitter test
 
 emacs: build
-	@mkdir -p $(EMACS_TREESIT)
-	cp $(TARGET) $(EMACS_TARGET)
+	@mkdir -p "$(EMACS_TREESIT)"
+	cp "$(TARGET)" "$(EMACS_TARGET)"
 	@echo "Installed $(EMACS_TARGET)"
 
 clean:
-	rm -rf $(BUILD)
+	rm -rf "$(BUILD)"
