@@ -24,6 +24,14 @@
           packages = with pkgs; [
             tree-sitter
             nodejs
+            cargo
+            rustc
+            go
+            python3
+            python3Packages.setuptools
+            python3Packages.wheel
+            pkg-config
+            cmake
           ];
         };
       });
