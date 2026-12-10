@@ -1,16 +1,22 @@
 {
   "name": "tree-sitter-portfile",
-  "version": "0.2.0",
-  "description": "Tree-sitter grammar for MacPorts Portfiles",
-  "main": "bindings/node",
-  "keywords": [
-    "tree-sitter",
-    "parsing",
-    "macports",
-    "portfile",
-    "tcl"
-  ],
+  "version": "0.3.0",
+  "description": "Portfile grammar for tree-sitter",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/judaew/tree-sitter-portfile.git"
+  },
   "license": "MIT",
+  "author": {
+    "name": "Vadym-Valdis Yudaiev"
+  },
+  "keywords": [
+    "incremental",
+    "parsing",
+    "tree-sitter",
+    "portfile"
+  ],
   "tree-sitter": [
     {
       "scope": "source.portfile",
@@ -19,7 +25,12 @@
       ]
     }
   ],
-  "dependencies": {
-    "tree-sitter-cli": "^0.26.0"
+  "devDependencies": {
+    "eslint": "^9.12.0",
+    "eslint-config-treesitter": "^1.0.2",
+    "tree-sitter-cli": "^0.27.1"
+  },
+  "scripts": {
+    "lint": "eslint grammar.js"
   }
 }
