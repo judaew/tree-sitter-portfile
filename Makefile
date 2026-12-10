@@ -1,48 +1,125 @@
-CC ?= cc
+LANGUAGE_NAME := tree-sitter-portfile
+HOMEPAGE_URL := https://github.com/judaew/tree-sitter-portfile
+VERSION := 0.3.0
+DESCRIPTION := Portfile grammar for tree-sitter
 
-NAME	:= portfile
-BUILD	:= build
-SRC_DIR	:= src
+# repository
+SRC_DIR := src
 
-UNAME_S ?= $(shell uname -s)
+TS ?= tree-sitter
 
-ifeq ($(UNAME_S),Darwin)
-LIB_EXT		?= dylib
-SHARED_LDFLAGS	?= -dynamiclib
+# install directory layout
+PREFIX ?= /usr/local
+DATADIR ?= $(PREFIX)/share
+INCLUDEDIR ?= $(PREFIX)/include
+LIBDIR ?= $(PREFIX)/lib
+BINDIR ?= $(PREFIX)/bin
+PCLIBDIR ?= $(LIBDIR)/pkgconfig
+
+# source/object files
+PARSER := $(SRC_DIR)/parser.c
+EXTRAS := $(filter-out $(PARSER),$(wildcard $(SRC_DIR)/*.c))
+OBJS := $(patsubst %.c,%.o,$(PARSER) $(EXTRAS))
+
+# flags
+ARFLAGS ?= rcs
+override CFLAGS += -I$(SRC_DIR) -std=c11 -fPIC
+
+# ABI versioning
+SONAME_MAJOR = $(shell sed -n 's/\#define LANGUAGE_VERSION //p' $(PARSER))
+SONAME_MINOR = $(word 1,$(subst ., ,$(VERSION)))
+
+# OS-specific bits
+MACHINE := $(shell $(CC) -dumpmachine)
+
+ifneq ($(findstring darwin,$(MACHINE)),)
+	SOEXT = dylib
+	SOEXTVER_MAJOR = $(SONAME_MAJOR).$(SOEXT)
+	SOEXTVER = $(SONAME_MAJOR).$(SONAME_MINOR).$(SOEXT)
+	LINKSHARED = -dynamiclib -Wl,-install_name,$(LIBDIR)/lib$(LANGUAGE_NAME).$(SOEXTVER),-rpath,@executable_path/../Frameworks
+else ifneq ($(findstring mingw32,$(MACHINE)),)
+	SOEXT = dll
+	LINKSHARED += -s -shared -Wl,--out-implib,lib$(LANGUAGE_NAME).dll.a
 else
-LIB_EXT		?= so
-SHARED_LDFLAGS	?= -shared
+	SOEXT = so
+	SOEXTVER_MAJOR = $(SOEXT).$(SONAME_MAJOR)
+	SOEXTVER = $(SOEXT).$(SONAME_MAJOR).$(SONAME_MINOR)
+	LINKSHARED = -shared -Wl,-soname,lib$(LANGUAGE_NAME).$(SOEXTVER)
+ifneq ($(filter $(shell uname),FreeBSD NetBSD DragonFly),)
+	PCLIBDIR := $(PREFIX)/libdata/pkgconfig
+endif
 endif
 
-LIB	:= libtree-sitter-$(NAME).$(LIB_EXT)
-SRC	:= $(SRC_DIR)/parser.c $(SRC_DIR)/scanner.c
-TARGET	:= $(BUILD)/$(LIB)
+all: lib$(LANGUAGE_NAME).a lib$(LANGUAGE_NAME).$(SOEXT) $(LANGUAGE_NAME).pc
 
-EMACS_TREESIT	:= $(HOME)/.emacs.d/tree-sitter
-EMACS_TARGET	:= $(EMACS_TREESIT)/$(LIB)
+lib$(LANGUAGE_NAME).a: $(OBJS)
+	$(AR) $(ARFLAGS) $@ $^
 
-CPPFLAGS ?=
-CFLAGS	 ?=
-LDFLAGS	 ?=
-LDLIBS	 ?=
+lib$(LANGUAGE_NAME).$(SOEXT): $(OBJS)
+	$(CC) $(LDFLAGS) $(LINKSHARED) $^ $(LDLIBS) -o $@
+ifneq ($(STRIP),)
+	$(STRIP) $@
+endif
 
-.PHONY: all build test clean emacs
+ifneq ($(findstring mingw32,$(MACHINE)),)
+lib$(LANGUAGE_NAME).dll.a: lib$(LANGUAGE_NAME).$(SOEXT)
+endif
 
-all: build
+$(LANGUAGE_NAME).pc: bindings/c/$(LANGUAGE_NAME).pc.in
+	sed -e 's|@PROJECT_VERSION@|$(VERSION)|' \
+		-e 's|@CMAKE_INSTALL_LIBDIR@|$(LIBDIR:$(PREFIX)/%=%)|' \
+		-e 's|@CMAKE_INSTALL_INCLUDEDIR@|$(INCLUDEDIR:$(PREFIX)/%=%)|' \
+		-e 's|@PROJECT_DESCRIPTION@|$(DESCRIPTION)|' \
+		-e 's|@PROJECT_HOMEPAGE_URL@|$(HOMEPAGE_URL)|' \
+		-e 's|@CMAKE_INSTALL_PREFIX@|$(PREFIX)|' $< > $@
 
-build: $(TARGET)
+$(SRC_DIR)/grammar.json: grammar.js
+	$(TS) generate --no-parser $^
 
-$(TARGET): $(SRC) $(SRC_DIR)/tree_sitter/parser.h
-	@mkdir -p "$(BUILD)"
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -fPIC -I$(SRC_DIR) $(SRC) $(SHARED_LDFLAGS) -o "$@" $(LDLIBS)
+$(PARSER): $(SRC_DIR)/grammar.json
+	$(TS) generate $^
 
-test:
-	tree-sitter test
+install: all
+	install -d '$(DESTDIR)$(DATADIR)'/tree-sitter/queries/portfile '$(DESTDIR)$(INCLUDEDIR)'/tree_sitter '$(DESTDIR)$(PCLIBDIR)' '$(DESTDIR)$(LIBDIR)'
+	install -m644 bindings/c/tree_sitter/$(LANGUAGE_NAME).h '$(DESTDIR)$(INCLUDEDIR)'/tree_sitter/$(LANGUAGE_NAME).h
+	install -m644 $(LANGUAGE_NAME).pc '$(DESTDIR)$(PCLIBDIR)'/$(LANGUAGE_NAME).pc
+	install -m644 lib$(LANGUAGE_NAME).a '$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).a
+	install -m755 lib$(LANGUAGE_NAME).$(SOEXT) '$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).$(SOEXTVER)
+ifneq ($(findstring mingw32,$(MACHINE)),)
+	install -d '$(DESTDIR)$(BINDIR)'
+	install -m755 lib$(LANGUAGE_NAME).dll '$(DESTDIR)$(BINDIR)'/lib$(LANGUAGE_NAME).dll
+	install -m755 lib$(LANGUAGE_NAME).dll.a '$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).dll.a
+else
+	install -m755 lib$(LANGUAGE_NAME).$(SOEXT) '$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).$(SOEXTVER)
+	cd '$(DESTDIR)$(LIBDIR)' && ln -sf lib$(LANGUAGE_NAME).$(SOEXTVER) lib$(LANGUAGE_NAME).$(SOEXTVER_MAJOR)
+	cd '$(DESTDIR)$(LIBDIR)' && ln -sf lib$(LANGUAGE_NAME).$(SOEXTVER_MAJOR) lib$(LANGUAGE_NAME).$(SOEXT)
+endif
+ifneq ($(wildcard queries/*.scm),)
+	install -m644 queries/*.scm '$(DESTDIR)$(DATADIR)'/tree-sitter/queries/portfile
+endif
 
-emacs: build
-	@mkdir -p "$(EMACS_TREESIT)"
-	cp "$(TARGET)" "$(EMACS_TARGET)"
-	@echo "Installed $(EMACS_TARGET)"
+uninstall:
+	$(RM) '$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).a \
+		'$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).$(SOEXTVER) \
+		'$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).$(SOEXTVER_MAJOR) \
+		'$(DESTDIR)$(LIBDIR)'/lib$(LANGUAGE_NAME).$(SOEXT) \
+		'$(DESTDIR)$(INCLUDEDIR)'/tree_sitter/$(LANGUAGE_NAME).h \
+		'$(DESTDIR)$(PCLIBDIR)'/$(LANGUAGE_NAME).pc
+	$(RM) -r '$(DESTDIR)$(DATADIR)'/tree-sitter/queries/portfile
 
 clean:
-	rm -rf "$(BUILD)"
+	$(RM) $(OBJS) $(LANGUAGE_NAME).pc lib$(LANGUAGE_NAME).a lib$(LANGUAGE_NAME).$(SOEXT) lib$(LANGUAGE_NAME).dll.a
+
+test:
+	$(TS) test
+
+# Convenience target for local Emacs development: installs the shared
+# library into Emacs' tree-sitter directory (~/.emacs.d/tree-sitter/).
+EMACS_TREESIT ?= $(HOME)/.emacs.d/tree-sitter
+
+emacs: lib$(LANGUAGE_NAME).$(SOEXT)
+	@mkdir -p "$(EMACS_TREESIT)"
+	cp "$<" "$(EMACS_TREESIT)/lib$(LANGUAGE_NAME).$(SOEXT)"
+	@echo "Installed $(EMACS_TREESIT)/lib$(LANGUAGE_NAME).$(SOEXT)"
+
+.PHONY: all install uninstall clean test emacs
