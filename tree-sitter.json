@@ -27,12 +27,12 @@
     }
   },
   "bindings": {
-    "c": false,
-    "go": false,
+    "c": true,
+    "go": true,
     "java": false,
     "node": false,
-    "python": false,
-    "rust": false,
+    "python": true,
+    "rust": true,
     "swift": false,
     "zig": false
   }
