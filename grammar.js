@@ -15,7 +15,7 @@ const phases = [
 
 const phase_keywords = phases.flatMap(p => [p, `pre-${p}`, `post-${p}`]);
 
-module.exports = grammar({
+export default grammar({
   name: 'portfile',
 
   word: $ => $.simple_word,
